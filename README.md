@@ -1,11 +1,11 @@
-# Matías Parente — Portfolio & Estudio de Contenido
+# Matías Parente — Estudio de Contenido
 
 Aplicación web en **React + Vite + TypeScript + Tailwind CSS + Framer Motion + Supabase** pensada para gestionar múltiples clientes de redes sociales (Instagram, YouTube, TikTok) con un editor rápido tipo Canva / Photoshop-lite.
 
 ## Qué incluye
 
-- **Página principal (`/`)**: presentación de **Matías Parente** (*Community Manager — Edición y creación de contenido*), animaciones fluidas, filtros por formato y carrusel dinámico con los diseños publicados.
-- **Acceso privado (`/login`)**: conectado a **Supabase Auth** (si no configurás `.env`, funciona en modo local).
+- **Página principal (`/`)**: presentación de **Matías Parente**, animaciones fluidas, filtros por formato y carrusel dinámico con los diseños publicados.
+- **Acceso privado (`/login`)**: conectado a **Supabase Auth**.
 - **Estudio de edición (`/studio`)**:
   - **Múltiples imágenes** simultáneas en el lienzo (subida por arrastrar/soltar o selector múltiple + galería de fotos cargadas).
   - **Editor interactivo tipo Canva**: clic para seleccionar, **Shift+clic** (o checkboxes en Capas) para multi-selección, arrastrar para mover, tiradores en las esquinas para escalar, tirador superior para rotar, doble clic en textos para editar en línea, **Deshacer/Rehacer (`Ctrl+Z` / `Ctrl+Shift+Z`)**, duplicar (`Ctrl+D`), borrar (`Supr`) y mover con flechas.
@@ -25,13 +25,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-## Supabase (Base de datos, Auth, Storage y Edge Function IA)
+## Supabase (Base de datos, Auth, Storage y IA)
 
 1. Esquema completo y políticas RLS en [`supabase/schema.sql`](supabase/schema.sql).
-2. Edge Function de IA en [`supabase/functions/ai-assistant/index.ts`](supabase/functions/ai-assistant/index.ts). Para activarla con Gemini u OpenAI desde Supabase:
-   ```bash
-   npx supabase login
-   npx supabase functions deploy ai-assistant --project-ref sejahwpkomgybelqzdps
-   npx supabase secrets set GEMINI_API_KEY=tu-clave --project-ref sejahwpkomgybelqzdps
-   ```
-   *(Mientras no cargues la API key en Secrets, la Edge Function responde con fallback automático al intérprete local para que la app siga andando sin errores.)*
+2. Conecta tu API Key en Supabase o directamente desde la aplicación web y que quede guardado en tu sesión. 
